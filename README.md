@@ -42,7 +42,7 @@ The bundled `orchestra` MCP server exposes the surface the `/review` coordinator
 ## Install
 
 ```
-/plugin marketplace add alexanderop/orchestra
+/plugin marketplace add alexanderop/clanker-review
 /plugin install orchestra@orchestra
 ```
 
