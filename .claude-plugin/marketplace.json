@@ -1,0 +1,14 @@
+{
+  "name": "orchestra",
+  "owner": {
+    "name": "Alexander Opalic"
+  },
+  "plugins": [
+    {
+      "name": "orchestra",
+      "version": "0.1.0",
+      "source": ".",
+      "description": "Orchestrated multi-agent code review for Claude Code: a /review coordinator fans out to specialized reviewers via concurrent `claude -p` subprocesses, then dedupes, judges severity, and emits one structured review."
+    }
+  ]
+}

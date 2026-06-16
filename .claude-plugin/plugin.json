@@ -1,0 +1,12 @@
+{
+  "name": "orchestra",
+  "version": "0.1.0",
+  "description": "Orchestrated multi-agent code review for Claude Code. A /review coordinator fans out to specialized reviewers (security, performance, code quality, docs) via concurrent `claude -p` subprocesses, then dedupes, judges severity, and emits one structured review. Inspired by Cloudflare's orchestrated AI review. Zero runtime dependencies.",
+  "author": { "name": "Alexander Opalic" },
+  "mcpServers": {
+    "orchestra": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp/orchestra-server.mjs"]
+    }
+  }
+}

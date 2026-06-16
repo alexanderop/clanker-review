@@ -1,0 +1,13 @@
+{
+  "name": "orchestra-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Orchestrated multi-agent code review MCP server + skill for Claude Code. Zero runtime dependencies.",
+  "scripts": {
+    "test": "node tests/check.mjs",
+    "test:unit": "node tests/unit/run-unit-tests.mjs",
+    "test:integration": "node tests/integration/run-integration-tests.mjs",
+    "test:e2e": "node tests/e2e/plugin-load.mjs"
+  }
+}
