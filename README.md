@@ -27,6 +27,18 @@ Inspired by [Cloudflare's orchestrated AI code review](https://blog.cloudflare.c
 
 Security-sensitive paths (`auth/`, `crypto/`, …) always force a full review.
 
+## MCP tools
+
+The bundled `orchestra` MCP server exposes the surface the `/review` coordinator drives:
+
+| Tool               | Responsibility                                                                                  |
+| ------------------ | ----------------------------------------------------------------------------------------------- |
+| `get_diff`         | Run `git diff`, filter noise, assess risk tier, materialize per-file patches + shared context.  |
+| `spawn_reviewers`  | Fan out to concurrent read-only `claude -p` specialists; aggregate findings, tokens, and cost.  |
+| `emit_review`      | Dedupe, apply the approval rubric, render the consolidated review, write it to `.orchestra/reviews/`. |
+| `record_telemetry` | Append a fire-and-forget run record to `.orchestra/telemetry.jsonl`.                             |
+| `orchestra_health` | Liveness probe.                                                                                  |
+
 ## Install
 
 ```
@@ -55,7 +67,7 @@ The consolidated review is rendered in-session and written to `.orchestra/review
 
 | Command                 | Cost      | What it checks                                              |
 | ----------------------- | --------- | ---------------------------------------------------------- |
-| `npm test`              | $0        | Unit + integration (manifests, MCP wire protocol, lib logic) |
+| `npm test`              | $0        | Unit + integration — 88 tests (manifests, MCP wire protocol, lib logic) |
 | `npm run test:unit`     | $0        | Structural + behavioral lib tests                          |
 | `npm run test:integration` | $0     | Cross-file consistency + live MCP round-trip (mock `claude`) |
 | `npm run test:e2e`      | ~$0.01    | Real `claude -p --plugin-dir` load smoke (manual)          |
